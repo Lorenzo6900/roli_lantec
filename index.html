@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAN-TEC — Selladoras industriales desde 1964</title>
+<meta name="description" content="Venta, alquiler, reparación y servicio técnico de máquinas selladoras y de fechado industrial. Repuestos de calidad, atención personalizada. Capital y GBA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23CC1B1B'/%3E%3Cpolyline points='32,28 68,50 32,72' fill='none' stroke='%23fff' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        red: { DEFAULT: '#CC1B1B', dark: '#8F1212' },
+        ink: '#171716',
+        steel: '#6B6D70',
+        paper: '#FAFAF8',
+        line: '#E4E2DD'
+      },
+      fontFamily: {
+        display: ['Sora', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'monospace']
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #FAFAF8; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  .plate {
+    position: relative;
+    background: #FCFCFB;
+    border: 1px solid #E4E2DD;
+    border-top: 3px solid #CC1B1B;
+  }
+  .plate::before, .plate::after,
+  .plate .rivet-bl, .plate .rivet-br {
+    content: "";
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #C9C7C1;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.25);
+  }
+  .plate::before { top: 10px; left: 10px; }
+  .plate::after { top: 10px; right: 10px; }
+  .plate .rivet-bl { bottom: 10px; left: 10px; }
+  .plate .rivet-br { bottom: 10px; right: 10px; }
+
+  .seal-bar {
+    transform-origin: top;
+    animation: seal 900ms cubic-bezier(.2,.8,.2,1) 300ms both;
+  }
+  @keyframes seal {
+    0% { transform: scaleY(0); }
+    55% { transform: scaleY(1.08); }
+    100% { transform: scaleY(1); }
+  }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .chevrons span { display: inline-block; }
+
+  .cat-btn.active {
+    background: #CC1B1B;
+    color: #fff;
+    border-color: #CC1B1B;
+  }
+
+  ::selection { background: #CC1B1B; color: #fff; }
+  :focus-visible { outline: 2px solid #CC1B1B; outline-offset: 2px; }
+</style>
+</head>
+<body class="font-body text-ink antialiased">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-line">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2 shrink-0">
+      <svg width="34" height="34" viewBox="0 0 60 60" aria-hidden="true">
+        <polygon points="4,14 24,30 4,46 9,30" fill="#CC1B1B" opacity="0.35"/>
+        <polygon points="14,10 38,30 14,50 20,30" fill="#CC1B1B" opacity="0.65"/>
+        <polygon points="26,6 54,30 26,54 33,30" fill="#CC1B1B" opacity="1"/>
+      </svg>
+      <span class="font-display font-semibold text-xl tracking-wide">LAN-TEC</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink/80">
+      <a href="#empresa" class="hover:text-red transition-colors">Empresa</a>
+      <a href="#productos" class="hover:text-red transition-colors">Productos</a>
+      <a href="#estufas" class="hover:text-red transition-colors">Estufas ecológicas</a>
+      <a href="#insumos" class="hover:text-red transition-colors">Insumos</a>
+      <a href="#clientes" class="hover:text-red transition-colors">Clientes</a>
+    </nav>
+    <a href="https://wa.me/5491161057291" target="_blank" rel="noopener"
+       class="hidden md:inline-flex items-center gap-2 bg-red hover:bg-red-dark text-white text-sm font-medium px-4 py-2 rounded-sm transition-colors">
+      Hablar por WhatsApp
+    </a>
+    <button id="menuBtn" aria-label="Abrir menú" aria-expanded="false" class="md:hidden p-2">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-line bg-paper px-5 pb-4">
+    <nav class="flex flex-col gap-3 pt-3 text-sm font-medium">
+      <a href="#empresa">Empresa</a>
+      <a href="#productos">Productos</a>
+      <a href="#estufas">Estufas ecológicas</a>
+      <a href="#insumos">Insumos</a>
+      <a href="#clientes">Clientes</a>
+      <a href="https://wa.me/5491161057291" target="_blank" rel="noopener" class="text-red">Hablar por WhatsApp →</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="max-w-6xl mx-auto px-5 md:px-8 pt-14 md:pt-20 pb-16">
+  <div class="grid md:grid-cols-12 gap-8 items-end">
+    <div class="md:col-span-8">
+      <p class="font-mono text-xs tracking-widest text-steel uppercase mb-4">Selladoras y fechadoras industriales · Buenos Aires</p>
+      <div class="relative overflow-hidden">
+        <div class="absolute left-0 top-0 h-2 w-24 md:w-36 bg-red seal-bar"></div>
+        <h1 class="font-display font-semibold text-4xl sm:text-5xl md:text-6xl leading-[1.05] pt-5">
+          Máquinas selladoras que no te dejan a mitad de la producción.
+        </h1>
+      </div>
+      <p class="mt-6 text-lg text-steel max-w-xl">
+        Venta, alquiler, reparación y servicio técnico de sistemas de sellado y fechado para comercios e industria. Repuestos de calidad, no la opción más barata. Atención personalizada desde 1964.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="https://wa.me/5491161057291" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-red hover:bg-red-dark text-white font-medium px-6 py-3 rounded-sm transition-colors">
+          Hablar por WhatsApp
+        </a>
+        <a href="#productos" class="inline-flex items-center gap-2 border border-ink/20 hover:border-red hover:text-red font-medium px-6 py-3 rounded-sm transition-colors">
+          Ver productos
+        </a>
+      </div>
+    </div>
+    <div class="md:col-span-4">
+      <div class="plate p-5">
+        <p class="font-mono text-[11px] tracking-widest text-steel uppercase">Ficha de la empresa</p>
+        <dl class="mt-3 space-y-2 text-sm font-mono">
+          <div class="flex justify-between border-b border-line pb-2"><dt class="text-steel">Modelo</dt><dd class="font-semibold">LAN-TEC</dd></div>
+          <div class="flex justify-between border-b border-line pb-2"><dt class="text-steel">Desde</dt><dd class="font-semibold">1964</dd></div>
+          <div class="flex justify-between border-b border-line pb-2"><dt class="text-steel">Zona</dt><dd class="font-semibold">Capital y GBA</dd></div>
+          <div class="flex justify-between border-b border-line pb-2"><dt class="text-steel">Uso</dt><dd class="font-semibold">Profesional</dd></div>
+          <div class="flex justify-between"><dt class="text-steel">Máq. especiales</dt><dd class="font-semibold">A pedido</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAL / QUOTE -->
+<section class="bg-ink text-paper">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-16 reveal">
+    <p class="font-mono text-xs tracking-widest text-red uppercase mb-4">Cómo trabajamos</p>
+    <blockquote class="font-display text-2xl sm:text-3xl md:text-4xl leading-tight max-w-3xl">
+      "Tratamos de ocupar repuestos de buena calidad, no estamos trabajando cosas muy económicas."
+    </blockquote>
+    <p class="mt-5 text-paper/60 max-w-xl">
+      Acá no se compite por el precio más bajo. Se compite porque la máquina no te falle a mitad de la tanda. Esa es la diferencia entre una selladora barata y una LAN-TEC.
+    </p>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section id="empresa" class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-20">
+  <div class="grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-5 reveal">
+      <div class="plate p-6">
+        <p class="font-mono text-[11px] tracking-widest text-steel uppercase">Placa de origen</p>
+        <div class="mt-4 space-y-2 font-mono text-sm">
+          <p><span class="text-steel">Fundación:</span> <span class="font-semibold">1964</span></p>
+          <p><span class="text-steel">Origen:</span> <span class="font-semibold">Buenos Aires, venta en la calle</span></p>
+          <p><span class="text-steel">Trayectoria:</span> <span class="font-semibold">+60 años</span></p>
+          <p><span class="text-steel">Rubro:</span> <span class="font-semibold">Sellado y fechado industrial</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="md:col-span-7 reveal">
+      <p class="font-mono text-xs tracking-widest text-red uppercase mb-4">Empresa y servicios</p>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl leading-tight mb-5">Más de 60 años arreglando y vendiendo máquinas que otros dan de baja.</h2>
+      <p class="text-steel leading-relaxed mb-4">
+        LAN-TEC arrancó en 1964, vendiendo máquinas selladoras importadas en la calle, por cuenta propia. Con el tiempo se convirtió en una empresa dedicada a la producción, venta, alquiler y servicio técnico de sistemas de sellado y fechado de polietileno, polipropileno y poliolefina.
+      </p>
+      <p class="text-steel leading-relaxed mb-4">
+        Trabajamos con laminados (sellado de potes, bidones, bandejas y pouches), carnets, pomos, calefaccionado de mordazas, movimientos mecánicos y neumáticos, resistencias especiales, transformadores, aislantes térmicos y eléctricos, pirometría, túneles de termocontracción, temporizadores y electrónica — todo lo referido al sellado de materiales termosellables.
+      </p>
+      <p class="text-steel leading-relaxed">
+        Nuestras máquinas son de uso profesional: robustas y sobredimensionadas en potencia para uso industrial.
+        <span class="block mt-3 font-medium text-ink">No atendemos equipos de uso hobista.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="max-w-6xl mx-auto px-5 md:px-8 pb-16 md:pb-20">
+  <div class="plate p-6 md:p-8 reveal">
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div>
+        <p class="font-mono text-[11px] tracking-widest text-steel uppercase">Garantía por compra</p>
+        <p class="font-display text-3xl font-semibold mt-1">1 año</p>
+      </div>
+      <div>
+        <p class="font-mono text-[11px] tracking-widest text-steel uppercase">Garantía por servicio</p>
+        <p class="font-display text-3xl font-semibold mt-1">6 meses</p>
+      </div>
+      <div>
+        <p class="font-mono text-[11px] tracking-widest text-steel uppercase">No cubre</p>
+        <p class="font-display text-3xl font-semibold mt-1">Material de desgaste</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos" class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-20 border-t border-line">
+  <p class="font-mono text-xs tracking-widest text-red uppercase mb-4">Catálogo</p>
+  <h2 class="font-display font-semibold text-3xl md:text-4xl mb-3">Productos</h2>
+  <p class="text-steel max-w-xl mb-8">Todos con 1 año de garantía sobre material que no sea de desgaste. Máquinas especiales a pedido. Las imágenes no son contractuales, pueden cambiar sin previo aviso.</p>
+
+  <div class="flex flex-wrap gap-2 mb-8" id="catButtons">
+    <button data-cat="selladoras" class="cat-btn active border border-ink/20 rounded-sm px-4 py-2 text-sm font-medium transition-colors">Selladoras</button>
+    <button data-cat="gastronomia" class="cat-btn border border-ink/20 rounded-sm px-4 py-2 text-sm font-medium transition-colors">Gastronomía</button>
+    <button data-cat="varios" class="cat-btn border border-ink/20 rounded-sm px-4 py-2 text-sm font-medium transition-colors">Otros equipos</button>
+  </div>
+
+  <div id="cat-selladoras" class="cat-panel grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/selladoras.jpg" alt="Selladora plástica" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Selladora plástica</p><p class="text-xs text-steel mt-1">Distintas medidas. Foco actual del taller: venta y reparación.</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/selladora-potes.jpg" alt="Selladora de potes" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Selladora de potes</p><p class="text-xs text-steel mt-1">Selladora neumática para 8 potes. <a href="https://selladoraslantec.com.ar/video1_player.html" target="_blank" rel="noopener" class="text-red underline">Ver video</a></p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/selladora-pouch.jpg" alt="Selladora de pouch y laminados" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Selladora de pouch y laminados</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/selladora-l-semiautomatica.jpg" alt="Selladora en L semiautomática" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Selladora en L semiautomática</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/selladora-automatica.jpg" alt="Selladora automática" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Selladora automática</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/cerradora-fija-mesa.jpg" alt="Selladora fija de mesa" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Selladora fija de mesa</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/cerradora-vertical.jpg" alt="Cerradora vertical" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Cerradora vertical</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/cerradora-frontal.jpg" alt="Cerradora frontal" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Cerradora frontal</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/pinza-manual.jpg" alt="Pinza manual" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Pinza manual</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/termoselladora-para-silos.jpg" alt="Termoselladora para silos" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Termoselladora para silos</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/confeccionadora-bolsas.jpg" alt="Confeccionadora de bolsas" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Confeccionadora de bolsas</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/horno-termocontraible.jpg" alt="Horno termocontraíble" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Horno termocontraíble</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/cabezal-fechador-hotstampin.jpg" alt="Cabezal fechador Hot Stamping" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Cabezal fechador Hot Stamping</p></div>
+    </div>
+  </div>
+
+  <div id="cat-gastronomia" class="cat-panel hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/kumkum.jpg" alt="Mantenedores de agua, café y leche" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Mantenedores de agua, café y leche caliente</p><p class="text-xs text-steel mt-1">Uso gastronómico.</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/plata1.jpg" alt="Mantenedora de acero inoxidable" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Mantenedora acero inoxidable</p><p class="text-xs text-steel mt-1">Comida caliente, medidas a pedido.</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/plata2.jpg" alt="Mantenedora enlosada" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Mantenedora enlosada</p><p class="text-xs text-steel mt-1">Comida caliente, medidas a pedido.</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/embasadora2.jpg" alt="Envasadora de acero inoxidable" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Envasadora de acero inoxidable</p><p class="text-xs text-steel mt-1">Para bandejas con film.</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/ozonizadores.jpg" alt="Ozonizadores" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Ozonizadores</p><p class="text-xs text-steel mt-1">Uso profesional, alto poder bactericida.</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/colector-insectos.jpg" alt="Colector de insectos voladores" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Colector de insectos voladores</p></div>
+    </div>
+  </div>
+
+  <div id="cat-varios" class="cat-panel hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="border border-line rounded-sm overflow-hidden bg-white">
+      <img src="https://selladoraslantec.com.ar/imagenes/productos/estufa-aceroinoxidable.jpg" alt="Estufa bajo consumo" class="w-full h-40 object-cover">
+      <div class="p-4"><p class="font-medium">Estufa bajo consumo</p><p class="text-xs text-steel mt-1">Acero inoxidable, medida aprox. 500 x 500 ml.</p></div>
+    </div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white flex items-center justify-center p-4">
+      <p class="text-sm text-steel text-center">Resistencias especiales para uso industrial — a medida. <a href="https://wa.me/5491161057291" target="_blank" rel="noopener" class="text-red underline">Consultar</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ESTUFAS ECOLOGICAS -->
+<section id="estufas" class="border-t border-line bg-white">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-20">
+    <div class="grid md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-4 reveal">
+        <p class="font-mono text-xs tracking-widest text-red uppercase mb-4">Línea propia</p>
+        <h2 class="font-display font-semibold text-3xl md:text-4xl mb-4">Estufas ecológicas de bajo consumo</h2>
+        <p class="text-steel leading-relaxed">Medidas aproximadas 500 x 500 ml. Fácil instalación y no consumen oxígeno. Medidas y formatos especiales a pedido para hotelería y consorcios de más de 10 unidades.</p>
+      </div>
+      <div class="md:col-span-8 grid sm:grid-cols-2 gap-5">
+        <div class="border border-line rounded-sm overflow-hidden">
+          <img src="https://selladoraslantec.com.ar/imagenes/estufas/aceroinoxidable1.jpg" alt="Estufa ecológica acero inoxidable" class="w-full h-44 object-cover">
+          <div class="p-4"><p class="font-medium">Versión acero inoxidable</p></div>
+        </div>
+        <div class="border border-line rounded-sm overflow-hidden">
+          <img src="https://selladoraslantec.com.ar/imagenes/estufas/enlosada1.jpg" alt="Estufa ecológica enlosada" class="w-full h-44 object-cover">
+          <div class="p-4"><p class="font-medium">Versión enlosada</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSUMOS -->
+<section id="insumos" class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-20">
+  <p class="font-mono text-xs tracking-widest text-red uppercase mb-4">Repuestos e insumos</p>
+  <h2 class="font-display font-semibold text-3xl md:text-4xl mb-8">Insumos</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="border border-line rounded-sm overflow-hidden bg-white"><img src="https://selladoraslantec.com.ar/imagenes/insumos/resistencias-aislantes.jpg" alt="Resistencias aislantes" class="w-full h-32 object-cover"><div class="p-3"><p class="text-sm font-medium">Resistencias aislantes térmicas y eléctricas</p></div></div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white"><img src="https://selladoraslantec.com.ar/imagenes/insumos/reguladores-temporizadores.jpg" alt="Reguladores y temporizadores" class="w-full h-32 object-cover"><div class="p-3"><p class="text-sm font-medium">Reguladores y temporizadores</p></div></div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white"><img src="https://selladoraslantec.com.ar/imagenes/insumos/aislantes.jpg" alt="Aislantes" class="w-full h-32 object-cover"><div class="p-3"><p class="text-sm font-medium">Aislantes</p></div></div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white"><img src="https://selladoraslantec.com.ar/imagenes/insumos/resistencia-tubular.jpg" alt="Resistencias tubulares" class="w-full h-32 object-cover"><div class="p-3"><p class="text-sm font-medium">Resistencias tubulares</p></div></div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white"><img src="https://selladoraslantec.com.ar/imagenes/insumos/resistencia-horno.jpg" alt="Resistencias para horno" class="w-full h-32 object-cover"><div class="p-3"><p class="text-sm font-medium">Resistencias para horno</p></div></div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white"><img src="https://selladoraslantec.com.ar/imagenes/insumos/fechadores.jpg" alt="Fechadores y numeradores de silicona" class="w-full h-32 object-cover"><div class="p-3"><p class="text-sm font-medium">Fechadores y numeradores de silicona</p></div></div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white"><img src="https://selladoraslantec.com.ar/imagenes/insumos/aislantes-ptfe.jpg" alt="Aislante PTFE" class="w-full h-32 object-cover"><div class="p-3"><p class="text-sm font-medium">Aislante PTFE</p></div></div>
+    <div class="border border-line rounded-sm overflow-hidden bg-white"><img src="https://selladoraslantec.com.ar/imagenes/insumos/tapas-aluminio.jpg" alt="Tapas de aluminio termosellables" class="w-full h-32 object-cover"><div class="p-3"><p class="text-sm font-medium">Tapas de aluminio termosellables</p></div></div>
+  </div>
+  <p class="text-xs text-steel mt-6">Las imágenes no son contractuales, pueden ser cambiadas sin previo aviso.</p>
+</section>
+
+<!-- CLIENTES -->
+<section id="clientes" class="border-t border-line bg-ink text-paper">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-20 reveal">
+    <p class="font-mono text-xs tracking-widest text-red uppercase mb-4">Confían en nosotros</p>
+    <h2 class="font-display font-semibold text-3xl md:text-4xl mb-8 max-w-2xl">Empresas atendidas a lo largo de nuestra trayectoria.</h2>
+    <div class="flex flex-wrap gap-x-8 gap-y-3 text-paper/70 text-sm font-mono">
+      <span>La Juvenil S.A.</span><span>Molinos Río de la Plata</span><span>Bayer Argentina</span><span>Affinia S.A.</span>
+      <span>Freudenberg S.A.</span><span>Fargo S.A.</span><span>ABC1 Soluciones</span><span>Amodil Naturel</span>
+      <span>AEC Autopistas a Cañuelas</span><span>Bonafide</span><span>Hidromet S.A.</span><span>Robinet S.A.</span>
+      <span>Cincam S.A.</span><span>Electricidad Solari</span><span>Pasta Factori S.A.</span><span>Farmacia Central de Sol</span>
+      <span>Finca Pilar S.A.</span><span>Fundación Nuevo Hogar</span><span>Garbis</span><span>GKN Sinter Metais</span>
+      <span>Icona S.A.</span><span>Ind. Plásticas Echeverría</span><span>Laboratorio Chr. Hansen</span><span>Lanxess S.A.</span>
+      <span>Nódulo S.A.</span><span>Panificadora B.A.M.</span><span>Sanatorio Bernal</span><span>Sanatorio Tandil</span>
+      <span>Diaverum S.A.</span><span>Síntesis Química</span><span>Syngenta Agro</span><span>Transportes Aut. La Plata</span>
+      <span>World Pack S.A.</span><span>Bom Bay</span><span>Cheff Gourmet</span><span>Tyco Electronics</span>
+      <span>Nuevo Sanatorio Berazategui</span><span>Quiminsa</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-24 text-center reveal">
+  <p class="font-mono text-xs tracking-widest text-red uppercase mb-4">Hablemos</p>
+  <h2 class="font-display font-semibold text-3xl md:text-5xl mb-6 max-w-2xl mx-auto">¿Tu selladora dejó de funcionar o necesitás una nueva?</h2>
+  <p class="text-steel max-w-lg mx-auto mb-8">Contanos qué necesitás y te respondemos directamente, sin vueltas. Sin preferencia de canal: escribinos por donde te resulte más cómodo.</p>
+  <div class="flex flex-wrap gap-3 justify-center">
+    <a href="https://wa.me/5491161057291" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-red hover:bg-red-dark text-white font-medium px-6 py-3 rounded-sm transition-colors">
+      WhatsApp: 11 6105-7291
+    </a>
+    <a href="mailto:laniado@lantec.com.ar" class="inline-flex items-center gap-2 border border-ink/20 hover:border-red hover:text-red font-medium px-6 py-3 rounded-sm transition-colors">
+      laniado@lantec.com.ar
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-line">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <svg width="28" height="28" viewBox="0 0 60 60" aria-hidden="true">
+        <polygon points="4,14 24,30 4,46 9,30" fill="#CC1B1B" opacity="0.35"/>
+        <polygon points="14,10 38,30 14,50 20,30" fill="#CC1B1B" opacity="0.65"/>
+        <polygon points="26,6 54,30 26,54 33,30" fill="#CC1B1B" opacity="1"/>
+      </svg>
+      <span class="font-display font-semibold">LAN-TEC</span>
+      <span class="text-xs text-steel font-mono ml-2">desde 1964</span>
+    </div>
+    <p class="text-xs text-steel text-center sm:text-right">No atendemos equipos de uso hobista · Máquinas especiales a pedido<br>© <span id="year"></span> LAN-TEC. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = !mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!isOpen));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+  const catButtons = document.querySelectorAll('.cat-btn');
+  catButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      catButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.cat-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('cat-' + btn.dataset.cat).classList.remove('hidden');
+    });
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
